@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>sWitcher для macOS</title>
+<meta name="claude:search" content="Лендинг программы sWitcher: переключатель раскладки для казахского, русского и английского на macOS. На первом экране окно с набором текста и ряд клавиш, где видно, как неправильно набранное слово исправляется. Ниже точность, приватность, установка. Голубой фон, золотые клавиши. Аналог Punto Switcher.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Исправляет слова, набранные не в той раскладке: казахский, русский, английский. Открытый код, работает без интернета.">
+<meta property="og:title" content="sWitcher: казахский, русский, английский без переключения раскладки"><meta property="og:description" content="0аза0 т3л3 → қазақ тілі. Бесплатно, открытый код, без интернета."><meta property="og:image" content="https://yereke-one.github.io/sWitcher/og.png">
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#19b0e0,#0b3a60);--deep:light-dark(#05406e,#061d35);--ink:light-dark(#062c4a,#eaf6fd);--bg:light-dark(#fff,#071a2e);--gold:#ffcb3d;--soft:light-dark(#dff4fc,#0d2c49)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(40px,6vw,84px) max(5vw,16px)}section>*,header>*,footer>*{max-width:1160px;margin-inline:auto}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;font-weight:800;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;font-weight:800;margin:0 auto 24px;text-wrap:balance}h3{font-size:20px;margin:0 0 6px}p{margin:0 0 14px;max-width:66ch}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:16px;background:var(--gold);color:#052c4a;font-weight:700;text-decoration:none}
+.btn.two{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+header{background:linear-gradient(165deg,light-dark(#7fe0f6,#134d7c),var(--sky) 45%,light-dark(#0672b5,#082a49));color:light-dark(#04263f,#f2faff);padding-top:22px;overflow:hidden}
+nav{display:flex;align-items:center;gap:22px;margin-bottom:clamp(28px,5vw,60px)}nav b{font-size:20px;margin-right:auto;display:flex;align-items:center;gap:10px}nav img{width:44px}nav a{font-weight:500;min-height:44px;display:flex;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}.cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 14px}.hero small{font-size:15px}
+.win{background:#fff;color:#0a2438;border-radius:20px;box-shadow:0 30px 60px #02294a55}.bar{display:flex;gap:8px;align-items:center;padding:14px 16px;font-size:14px;color:#4c6272}.bar i{width:12px;height:12px;border-radius:50%;background:#d5dee5}.bar span{margin-left:auto;background:#05406e;color:#fff;border-radius:7px;padding:2px 10px;font-weight:700}
+#out{font-size:clamp(28px,4.4vw,46px);font-weight:700;min-height:2.7em;padding:8px 24px 20px;overflow-wrap:anywhere;line-height:1.2}#out::after{content:"";display:inline-block;width:3px;height:.95em;background:#0a9bd1;vertical-align:-.12em;margin-left:3px;animation:b 1s steps(2) infinite}@keyframes b{50%{opacity:0}}
+#out.ok{color:#a76400}
+.keys{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:clamp(3px,.6vw,7px);padding:0 14px 18px}.keys div{background:#eef3f7;border-radius:10px;box-shadow:0 4px 0 #c5d1da;padding:6px 0 8px;text-align:center;font-weight:700;font-size:clamp(15px,1.9vw,21px);line-height:1.15;color:#05406e;transition:transform .08s}.keys small{display:block;font-size:13px;font-weight:500;color:#5b7080}.keys .on{background:var(--gold);transform:translateY(3px);box-shadow:0 1px 0 #c58d00}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips button{font:600 15px Onest,system-ui,sans-serif;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#ffffff40;color:inherit;cursor:pointer}.chips button[aria-pressed=true]{background:#05406e;color:#fff}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}nav a.x{display:none}}
+</style>
+<header><nav><b><img src="icon.png" alt="">sWitcher</b><a class="x" href="#accuracy">Точность</a><a class="x" href="#privacy">Приватность</a><a href="#install">Установка</a></nav>
+<div class="hero"><div><h1>Пишите на трёх языках и не следите за раскладкой</h1><p>sWitcher исправляет слова, набранные не в той раскладке: казахские, русские и английские. Простые ошибки ловит прямо по ходу слова.</p>
+<div class="cta"><a class="btn" href="https://github.com/Yereke-One/sWitcher/releases/latest">Скачать для Mac</a><a class="btn two" href="https://github.com/Yereke-One/sWitcher">Код на GitHub</a></div><small>Бесплатно, бета. macOS 14 и новее, процессор Apple.</small></div>
+<div><div class="win"><div class="bar"><i></i><i></i><i></i>Заметки<span id="lang">РУС</span></div><div id="out" aria-live="off">қазақ тілі</div><div class="keys" id="keys" aria-hidden="true"></div></div><div class="chips" id="chips" role="group" aria-label="Примеры"></div></div></div></header>
+<style>.two-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,52px)}.two-col code{font:700 clamp(24px,2.7vw,34px)/1.2 Onest,system-ui,sans-serif;display:block;margin-bottom:12px;overflow-wrap:anywhere}.two-col code s{text-decoration-thickness:3px;text-decoration-color:var(--gold);opacity:.65}@media(max-width:760px){.two-col{grid-template-columns:minmax(0,1fr)}}</style>
+<section><h2>Казахские буквы живут на цифрах, отсюда и ошибки</h2><div class="two-col">
+<div><code><s>0аза0</s> қазақ</code><h3>Забыли включить казахскую</h3><p>Вместо букв выходят цифры. Программа узнаёт слово по клавишам и возвращает буквы.</p></div>
+<div><code><s>әққә</s> 2002</code><h3>Забыли выключить казахскую</h3><p>Вместо чисел выходят буквы. sWitcher вернёт число и не тронет настоящие слова, например «ұқ».</p></div>
+<div><code><s>казак</s> қазақ</code><h3>Пишете без казахских букв</h3><p>Нажмите Option, и буквы встанут на место. Ещё нажатие предложит другой вариант.</p></div></div></section>
+<style>.acc{background:var(--soft)}.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 84px;gap:16px;align-items:center;padding:12px 0}.row u{display:block;height:20px;border-radius:10px;background:var(--sky);text-decoration:none}.row span:nth-child(2){background:light-dark(#fff,#071a2e);border-radius:10px}.row b{font-size:22px;text-align:right}.fp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:34px}.fp b{display:block;font-size:clamp(34px,5vw,56px);line-height:1.05;font-weight:800}@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) 76px}.row span:nth-child(2){grid-row:2;grid-column:1/3}.fp{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="acc" id="accuracy"><h2>Точность измерена на текстах, которых программа не видела</h2><div id="bars"></div>
+<div class="fp"><div><b>1 на 28 779</b><p>Столько правильно набранных слов приходится на одно ложное исправление в обычных текстах.</p></div><div><b>1 на 1 810</b><p>То же в разговорном казахском. Цель 1 на 5 000 ещё не достигнута, поэтому это бета.</p></div></div></section>
+<style>.priv{background:var(--deep);color:#fff}.priv .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(28px,5vw,70px)}.priv h3{color:var(--gold)}@media(max-width:700px){.priv .g{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="priv" id="privacy"><h2>Программа видит нажатия, поэтому код открыт</h2><div class="g">
+<div><h3>Без интернета</h3><p>sWitcher никуда не подключается. Исправления считаются на вашем Mac.</p></div><div><h3>Текст не записывается</h3><p>Сохраняются только отдельные слова: исключения и новые слова, набранные от трёх раз. Обучение можно выключить.</p></div>
+<div><h3>Пароли не читаются</h3><p>В полях паролей, терминалах и редакторах кода программа выключена.</p></div><div><h3>Всё можно проверить</h3><p>Исходный код лежит на GitHub под лицензией MIT. Программу можно собрать самому.</p></div></div></section>
+<style>ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);counter-reset:n}ol li{counter-increment:n;border-top:4px solid var(--gold);padding-top:16px}ol li::before{content:counter(n);font-size:44px;font-weight:800;line-height:1}dl{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:12px 26px;margin-top:8px}dt{font-weight:700}dd{margin:0}@media(max-width:760px){ol{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="install"><h2>Установка займёт пару минут</h2><ol>
+<li><h3>Перетащите в «Программы»</h3><p>Скачайте .dmg, откройте его и перенесите значок sWitcher.</p></li>
+<li><h3>Разрешите запуск</h3><p>У проекта нет платного сертификата Apple, и macOS предупредит об этом. Откройте «Конфиденциальность и безопасность» и нажмите «Всё равно открыть».</p></li>
+<li><h3>Включите «Универсальный доступ»</h3><p>Без него нельзя увидеть нажатия и заменить слово. В источниках ввода нужны ABC, «Русская» и «Казахская».</p></li></ol></section>
+<section class="acc"><h2>Три приёма, которые стоит знать</h2><dl><dt>Option</dt><dd>Отменить исправление, перевести последнее слово или выделенный текст</dd><dt>Control + Option</dt><dd>Включить или выключить автоматику</dd><dt>Любая стрелка</dt><dd>Не исправлять слово, которое наберёте следующим</dd></dl></section>
+<style>footer{background:var(--gold);color:#052c4a;padding-block:44px}footer .btn{background:#052c4a;color:#fff;margin:8px 0 22px}footer p{font-size:15px}</style>
+<footer><h2>Нашли промах? Расскажите</h2><p>Казахский живой, и словарю нужны примеры. Одно слово, на котором программа ошиблась, уже поможет.</p><a class="btn" href="https://github.com/Yereke-One/sWitcher/issues">Сообщить об ошибке</a><p>Автор: <a href="https://github.com/Yereke-One">Yereke-One</a>. Код: MIT. Словари: KazNERD, KazSAnDRA, FrequencyWords.</p></footer>
+<script>{
+const $=i=>document.getElementById(i),K=[['1','"'],['2','ә'],['3','і'],['4','ң'],['5','ғ'],['6',','],['7','.'],['8','ү'],['9','ұ'],['0','қ'],['-','ө']];
+$('keys').innerHTML=K.map(([a,b])=>`<div data-a='${a}' data-b='${b}'>${b}<small>${a}</small></div>`).join('');
+const S=[['РУС','0аза0 т3л3','қазақ тілі','ҚАЗ'],['ENG','ghbdtn','привет','РУС'],['ENG','c2ktv','сәлем','ҚАЗ'],['РУС','руддщ','hello','ENG'],['ҚАЗ','әққә','2002','ҚАЗ']];
+$('chips').innerHTML=S.map((s,i)=>`<button type="button" id="s${i}">${s[1]}</button>`).join('');
+$('bars').innerHTML=[['Казахский в английской раскладке',98.6],['Казахский в русской раскладке',97.9],['Английский в кириллице',97.6],['Русский в английской раскладке',96.6],['Числа в казахской раскладке',89.1]].map(([n,v])=>`<div class="row"><span>${n}</span><span><u style="width:${v}%"></u></span><b>${String(v).replace('.',',')}%</b></div>`).join('');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let run=0;
+const wait=t=>new Promise(r=>setTimeout(r,t));
+async function play(i,loop){const me=++run,[l,bad,good,after]=S[i],o=$('out');S.forEach((_,n)=>$('s'+n).setAttribute('aria-pressed',n===i));
+if(calm){o.textContent=bad+' → '+good;$('lang').textContent=after;return}
+o.className='';o.textContent='';$('lang').textContent=l;
+for(const c of bad){if(me!==run)return;o.textContent+=c;const k=[...document.querySelectorAll('.keys div')].find(e=>e.dataset.a===c||e.dataset.b===c);if(k){k.className='on';setTimeout(()=>k.className='',240)}await wait(210)}
+await wait(650);if(me!==run)return;o.textContent=good;o.className='ok';$('lang').textContent=after;await wait(2600);if(me===run&&loop)play((i+1)%S.length,true)}
+S.forEach((_,i)=>$('s'+i).addEventListener('click',()=>play(i,false)));play(0,true);
+}</script></body></html>

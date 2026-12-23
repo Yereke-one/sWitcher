@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+.DS_Store
+build.log
+*.dmg
+__pycache__/
+# Чужие отзывы не публикуем: tools/build_data.py соберёт их из исходного корпуса
+testdata/kk_reviews_*.txt
