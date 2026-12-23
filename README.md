@@ -69,4 +69,4 @@
 
 Планы: версия для Windows, свои правила, автозамена.
 
-Автор: [Yereke-One](https://github.com/Yereke-One). Код: MIT. У словарей и текстов свои открытые лицензии, см. [DATA_LICENSES.md](DATA_LICENSES.md). Проект не связан с Яндексом и Punto Switcher.
+Автор: [Yereke-One](https://github.com/Yereke-One). Код: MIT. У словарей и текстов свои открытые лицензии, см. [DATA_LICENSES.md](DATA_LICENSES.md).
